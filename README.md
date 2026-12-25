@@ -9,12 +9,13 @@ Small files for trying [Novitora](https://novitora.com/?utm_source=github&utm_me
 
 The MCP server is `https://mcp.novitora.com/mcp`. Add it to your assistant with no key, and it opens novitora.com for you to sign in and choose a team. The [MCP guide](https://novitora.com/docs/mcp?utm_source=github&utm_medium=referral&utm_campaign=sample-files) has the steps for Claude, Claude Code, Cursor and others, with a sign-in or an API key.
 
-## Five things to try
+## Six things to try
 
 Type the request as it stands. Each one uses one tool and takes a few seconds.
 
 | Request | Tool | Expected result |
 |---|---|---|
+| Turn this drawing into a PDF and give me the link: `https://raw.githubusercontent.com/novitora/sample-files/main/files/floor-plan.dwg` | `convert_file` | [`floor-plan.pdf`](expected/floor-plan.pdf): one page with the plan of four rooms, their sizes and a title block |
 | Convert `https://raw.githubusercontent.com/novitora/sample-files/main/files/report.docx` to PDF. | `convert_file` | [`report.pdf`](expected/report.pdf): one page with a heading, a table of five orders and three bullet points |
 | Convert `https://raw.githubusercontent.com/novitora/sample-files/main/files/orders.csv` to Excel. | `convert_file` | [`orders.xlsx`](expected/orders.xlsx): a header row and five orders, 1001 to 1005 |
 | Merge `https://raw.githubusercontent.com/novitora/sample-files/main/files/invoice-march.pdf` and `https://raw.githubusercontent.com/novitora/sample-files/main/files/invoice-april.pdf` into one PDF. | `merge_pdfs` | [`invoices-merged.pdf`](expected/invoices-merged.pdf): two pages, March first, then April |
@@ -50,4 +51,4 @@ Some assistants offer fewer tools: background removal is not available in every 
 - Most jobs here cost 1 API credit; background removal costs 10. A refused or failed job costs nothing.
 - To send your own file, give a public link to it, or attach it if your assistant can pass files on.
 
-Questions: [support@novitora.com](mailto:support@novitora.com). The files are made by [`scripts/make_samples.py`](scripts/make_samples.py) and are free to use under the [MIT licence](LICENSE).
+Questions: [support@novitora.com](mailto:support@novitora.com). The files are made by the two scripts in [`scripts/`](scripts) and are free to use under the [MIT licence](LICENSE).
