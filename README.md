@@ -41,6 +41,9 @@ Nothing is charged for these. The assistant should say why, and give no download
 | Put `https://raw.githubusercontent.com/novitora/sample-files/main/files/mug.jpg` and `https://raw.githubusercontent.com/novitora/sample-files/main/files/mug.png` into one PDF. | `convert` | A two-page PDF, one picture on each page |
 | Remove the background from `https://raw.githubusercontent.com/novitora/sample-files/main/files/mug.jpg`. | `remove-background` | [`mug-cutout.png`](expected/mug-cutout.png): the red mug on a transparent background |
 | Convert `https://raw.githubusercontent.com/novitora/sample-files/main/files/orders.csv` to JSON. | `convert` | [`orders.json`](expected/orders.json): a list of five orders |
+| Make this video smaller: `https://raw.githubusercontent.com/novitora/sample-files/main/files/film.mp4` | `compress-video` | The same five seconds of sea in a smaller MP4 |
+| Take the sound out of `https://raw.githubusercontent.com/novitora/sample-files/main/files/film.mp4` and make it 640 pixels wide. | `edit-video` | A silent MP4, 640 x 360 |
+| Remove the noise from this recording: `https://raw.githubusercontent.com/novitora/sample-files/main/files/speech.mp3` | `clean-audio` | A cleaner MP3 of about 20 seconds, a voice reading a poem |
 | How many Novitora credits do I have left? | `get-account` | A number |
 
 Some assistants offer fewer tools: background removal is not available in every one.
@@ -51,4 +54,4 @@ Some assistants offer fewer tools: background removal is not available in every 
 - Most requests here cost 1 credit, a Word file to PDF costs 2 and removing a background 5. A refused or failed job costs nothing.
 - To send your own file, give a public link to it, or attach it if your assistant can pass files on.
 
-Questions: [support@novitora.com](mailto:support@novitora.com). The files are made by the two scripts in [`scripts/`](scripts) and are free to use under the [MIT licence](LICENSE).
+Questions: [support@novitora.com](mailto:support@novitora.com). The documents, pictures and the drawing are made by the two scripts in [`scripts/`](scripts) and are free to use under the [MIT licence](LICENSE). The film and the recording are free of rights: the sea is by Rhetos (Wikimedia Commons, CC0 1.0), the voices are from LibriVox (public domain).
