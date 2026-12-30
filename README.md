@@ -3,7 +3,7 @@
 Small files for trying [Novitora](https://novitora.com/?utm_source=github&utm_medium=referral&utm_campaign=sample-files) from an AI assistant, an automation tool or the API, with the result each one should give. Every name, company and figure in them is made up.
 
 - [`files/`](files) holds the files to send.
-- [`expected/`](expected) holds what Novitora returned for them on 25 December 2026. A new run gives the same content; sizes can differ by a few bytes.
+- [`expected/`](expected) holds what Novitora returned for them on 25 December 2026, and on 30 December for the floor plan. A new run gives the same content; sizes can differ by a few bytes.
 
 ## Connect
 
@@ -15,7 +15,7 @@ Type the request as it stands. Each one uses one tool and takes a few seconds.
 
 | Request | Tool | Expected result |
 |---|---|---|
-| Turn this drawing into a PDF and give me the link: `https://raw.githubusercontent.com/novitora/sample-files/main/files/floor-plan.dwg` | `convert` | [`floor-plan.pdf`](expected/floor-plan.pdf): one page with the plan of four rooms, their sizes and a title block |
+| Turn this drawing into a PDF and give me the link: `https://raw.githubusercontent.com/novitora/sample-files/main/files/floor-plan.dwg` | `convert` | [`floor-plan.pdf`](expected/floor-plan.pdf): one A3 page at 1:50 with the plan of four rooms, their sizes and a title block. The 12000 along the top measures 240 mm |
 | Convert `https://raw.githubusercontent.com/novitora/sample-files/main/files/report.docx` to PDF. | `convert` | [`report.pdf`](expected/report.pdf): one page with a heading, a table of five orders and three bullet points |
 | Convert `https://raw.githubusercontent.com/novitora/sample-files/main/files/orders.csv` to Excel. | `convert` | [`orders.xlsx`](expected/orders.xlsx): a header row and five orders, 1001 to 1005 |
 | Merge `https://raw.githubusercontent.com/novitora/sample-files/main/files/invoice-march.pdf` and `https://raw.githubusercontent.com/novitora/sample-files/main/files/invoice-april.pdf` into one PDF. | `merge-pdf` | [`invoices-merged.pdf`](expected/invoices-merged.pdf): two pages, March first, then April |

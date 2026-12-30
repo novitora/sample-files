@@ -1,14 +1,16 @@
 # Usage: uv run --with ezdxf python scripts/make_floor_plan.py floor-plan.dxf
-# Draws a made-up one-floor studio plan, 12 x 8 m in millimetres, as an R12 DXF.
-# files/floor-plan.dwg is that DXF, turned into an AutoCAD 2000 drawing by Novitora (DXF to DWG).
+# Draws a made-up one-floor studio plan, 12 x 8 m in millimetres, set up to print on A3 at 1:50, as an R2000 DXF.
+# files/floor-plan.dwg is that DXF, turned into an AutoCAD 2000 drawing: dxf2dwg -y --as r2000 -o floor-plan.dwg floor-plan.dxf
+# (LibreDWG 0.15).
 import sys
 
 import ezdxf
+from ezdxf import units
 from ezdxf.enums import TextEntityAlignment as A
 
 
 def floor_plan(path):
-    doc = ezdxf.new("R12")
+    doc = ezdxf.new("R2000", units=units.MM)
     doc.styles.add("PLAN", font="arial.ttf")
     msp = doc.modelspace()
     for name, color in (("WALLS", 7), ("DOORS", 30), ("WINDOWS", 5), ("FURNITURE", 8), ("TEXT", 7), ("DIMENSIONS", 3), ("FRAME", 7)):
@@ -94,6 +96,14 @@ def floor_plan(path):
     text("Maple Street Studio: ground floor", 7000, -1150, 230, A.MIDDLE_LEFT)
     text("Drawing A-101    Scale 1:50 at A3    14 March 2026", 7000, -1900, 160, A.MIDDLE_LEFT)
     doc.set_modelspace_vport(height=13000, center=(5500, 3700))
+    # The page setup of the model tab: everything, in the middle of an A3 sheet across, at 1:50.
+    for name, value in {
+        "paper_size": "ISO_A3_(420.00_x_297.00_MM)", "paper_width": 420, "paper_height": 297, "plot_paper_units": 1,
+        "left_margin": 5, "right_margin": 5, "top_margin": 5, "bottom_margin": 5,
+        "plot_type": 1, "plot_layout_flags": 1024 + 16 + 4, "standard_scale_type": 25, "unit_factor": 1 / 50,
+        "scale_numerator": 1, "scale_denominator": 50,
+    }.items():
+        msp.dxf_layout.dxf.set(name, value)
     errors = doc.audit().errors
     assert not errors, errors
     doc.saveas(path)
